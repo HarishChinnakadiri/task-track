@@ -14,5 +14,6 @@ def load_tasks(path=DEFAULT_PATH):
 
 
 def save_tasks(tasks, path=DEFAULT_PATH):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         json.dump([t.to_dict() for t in tasks], f, indent=2)

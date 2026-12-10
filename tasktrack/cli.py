@@ -24,7 +24,11 @@ def cmd_list(args):
 
 def cmd_done(args):
     tasks = load_tasks(args.file)
-    tasks[args.id].done = True
+    task = next((t for t in tasks if t.id == args.id), None)
+    if task is None:
+        print(f"No task with id {args.id}")
+        return
+    task.done = True
     save_tasks(tasks, args.file)
     print(f"Completed task {args.id}")
 

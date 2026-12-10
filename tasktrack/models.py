@@ -21,8 +21,8 @@ class Task:
 
 def sort_tasks(tasks):
     """Return tasks with the highest priority first, then by id."""
-    return sorted(tasks, key=lambda t: (PRIORITIES[t.priority], t.id))
+    return sorted(tasks, key=lambda t: (-PRIORITIES[t.priority], t.id))
 
 
 def next_id(tasks):
-    return len(tasks) + 1
+    return max((t.id for t in tasks), default=0) + 1
